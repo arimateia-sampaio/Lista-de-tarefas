@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Define que o documento usa HTML5 -->
+
+<html lang="pt-BR">
+<!-- Define o idioma da página (importante para acessibilidade e SEO) -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- Permite uso de acentos e caracteres especiais -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Faz o layout se adaptar corretamente em dispositivos móveis -->
+
+    <title>Lista de Tarefas</title>
+    <!-- Título exibido na aba do navegador -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Importa o arquivo CSS -->
+
+</head>
+
+<body>
+
+    <!-- Área principal da aplicação -->
+    <main class="container">
+
+        <h1>Lista de Tarefas</h1>
+        <!-- Título principal da página -->
+
+        <!-- Campo de busca de tarefas -->
+        <input 
+            type="text" 
+            id="search" 
+            placeholder="Pesquisar tarefa...">
+        <!-- Usado para filtrar tarefas em tempo real -->
+
+        <!-- Botões de filtro por status -->
+        <div class="filters">
+
+            <!-- data-filter é usado no JavaScript -->
+            <button type="button" data-filter="Todas">Todas</button>
+
+            <button type="button" data-filter="Pendente">Pendentes</button>
+
+            <button type="button" data-filter="Concluída">Concluídas</button>
+
+        </div>
+
+        <!-- Contador de tarefas pendentes -->
+        <h3 id="taskCounter"></h3>
+
+        <!-- Formulário de criação de tarefas -->
+        <form id="taskForm">
+
+            <!-- Campo de título -->
+            <input 
+                type="text" 
+                id="title" 
+                placeholder="Título da tarefa" 
+                required>
+            <!-- required impede envio vazio -->
+
+            <!-- Campo de descrição -->
+            <textarea 
+                id="description" 
+                placeholder="Descrição" 
+                required></textarea>
+
+            <!-- Seleção de prioridade -->
+            <select id="priority" required>
+
+                <option value="">Prioridade</option>
+                <!-- Valor vazio força o usuário a escolher -->
+
+                <option value="Baixa">Baixa</option>
+                <option value="Média">Média</option>
+                <option value="Alta">Alta</option>
+
+            </select>
+
+            <!-- Botão de envio -->
+            <button type="submit">Adicionar Tarefa</button>
+
+        </form>
+
+        <!-- Área onde as tarefas serão renderizadas via JavaScript -->
+        <div id="taskList"></div>
+
+    </main>
+
+    <!-- Importa o JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

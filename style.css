@@ -1,0 +1,201 @@
+
+
+/* Define cores padrão reutilizáveis no sistema */
+:root {
+    --primary: #007BFF;        
+    --primary-dark: #0056b3;   
+    --bg: #f4f4f4;             
+    --text: #333;              
+    --border: #ddd;            
+    --white: #fff;             
+}
+
+
+
+/* Remove margens e paddings padrão do navegador
+   e garante que padding não aumente o tamanho dos elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* BODY*/
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);          
+    color: var(--text);             
+
+    /* Centraliza o conteúdo na tela */
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+    min-height: 100vh;       
+}
+
+
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 600px; /* Limita largura em telas grandes */
+
+    background: var(--white);
+    padding: 20px;
+    margin: 10px;
+
+    border-radius: 10px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+
+    transition: 0.3s; /* Suaviza animações */
+}
+
+
+/* TÍTULOS */
+ 
+
+h1 {
+    text-align: center; /* Centraliza o título */
+    margin-bottom: 10px;
+}
+
+
+/* FORMULÁRIOS */
+
+/* Padroniza aparência de inputs, textarea, select e botão */
+input,
+textarea,
+select,
+button {
+    width: 100%; /* Ocupa toda largura */
+    margin-top: 10px;
+    padding: 10px;
+
+    border-radius: 5px;
+    border: 1px solid var(--border);
+
+    font-size: 15px;
+}
+
+
+/* BOTÕES */
+
+button {
+    background: var(--primary); /* Cor principal */
+    color: white;
+    border: none;
+    cursor: pointer; /* Muda cursor para "mãozinha" */
+
+    transition: 0.3s ease; /* Animação suave */
+}
+
+/* Efeito ao passar o mouse */
+button:hover {
+    background: var(--primary-dark);
+}
+
+
+/* FILTROS */
+
+/* Container dos botões de filtro */
+.filters {
+    display: flex;
+    gap: 5px;          
+    flex-wrap: wrap;    
+    margin-top: 10px;
+}
+
+/* Ajuste dos botões dentro do filtro */
+.filters button {
+    width: auto; 
+    flex: 1;    
+}
+
+
+/* TAREFAS */
+
+/* Caixa de cada tarefa */
+.task {
+    border: 1px solid var(--border);
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+
+    transition: 0.2s;
+}
+
+/* Efeito leve ao passar o mouse */
+.task:hover {
+    transform: scale(1.01);
+}
+
+/* Estilo para tarefa concluída */
+.completed {
+    text-decoration: line-through; 
+    opacity: 0.6;                  
+}
+
+
+/* BOTÕES DAS TAREFAS */
+
+/* Container dos botões dentro da tarefa */
+.task-buttons {
+    margin-top: 10px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+/* Ajuste dos botões internos */
+.task-buttons button {
+    width: auto;
+    padding: 6px 10px;
+}
+
+
+/* PLACEHOLDER */
+
+/* Estiliza o texto dentro dos inputs */
+input::placeholder,
+textarea::placeholder {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* TEXTO AUXILIAR */
+
+/* Contador de tarefas */
+#taskCounter {
+    margin-top: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* RESPONSIVIDADE */
+
+/* Ajustes para telas pequenas (celular) */
+@media (max-width: 768px) {
+
+    .container {
+        padding: 15px; /* Reduz espaçamento */
+    }
+
+    h1 {
+        font-size: 22px; /* Diminui título */
+    }
+
+    input,
+    textarea,
+    select,
+    button {
+        font-size: 14px; /* Ajusta tamanho dos campos */
+    }
+
+    .task {
+        font-size: 14px; /* Ajusta texto das tarefas */
+    }
+}
